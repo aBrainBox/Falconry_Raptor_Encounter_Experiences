@@ -202,13 +202,24 @@
     modal.dataset.bookingModal = "";
     modal.innerHTML = `
       <div class="modal-card">
-        <div class="border-b border-[var(--line)] p-8 text-center relative">
-          <p class="kicker justify-center">Reservation Request</p>
-          <h2 class="mt-3 font-display text-3xl font-bold">Book an Experience</h2>
-          <p class="mt-2 section-copy mx-auto max-w-md">Tell us what you are dreaming of and our handler team will confirm availability.</p>
-          <button class="icon-btn !border-[var(--line)] !text-[var(--ink)] absolute right-6 top-6" type="button" data-close-booking aria-label="Close booking modal">${icon("x")}</button>
+        <!-- Clean Navigation Header -->
+        <div class="flex items-center justify-between border-b border-[var(--line)] px-6 py-4">
+          <button class="flex items-center gap-2 text-sm font-bold text-[var(--ink)] hover:text-bronze transition-colors" type="button" data-close-booking aria-label="Close booking modal">
+            ${icon("arrow-left", "w-4 h-4")}Back
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="brand-icon grid h-8 w-8 place-items-center rounded-full border border-bronze/50 bg-bronze/15 text-bronze">${featherSVG("w-4 h-4")}</span>
+            <span class="font-display text-sm font-bold tracking-tight text-[var(--ink)]">Aerie Encounters</span>
+          </div>
         </div>
-        <form class="grid gap-5 p-8" data-booking-form>
+
+        <!-- Title Section -->
+        <div class="pt-6 pb-2 px-8 text-center">
+          <p class="kicker justify-center">Reservation Request</p>
+          <h2 class="mt-2 font-display text-3xl font-bold">Book an Experience</h2>
+          <p class="mt-2 section-copy mx-auto max-w-md">Tell us what you are dreaming of and our handler team will confirm availability.</p>
+        </div>
+        <form class="grid gap-5 px-8 pb-8 pt-4" data-booking-form>
           <div class="grid gap-5 md:grid-cols-2">
             <label class="grid gap-2 text-sm font-bold">Name<input class="form-field" required placeholder="Your name"></label>
             <label class="grid gap-2 text-sm font-bold">Email<input class="form-field" type="email" required placeholder="you@example.com"></label>
