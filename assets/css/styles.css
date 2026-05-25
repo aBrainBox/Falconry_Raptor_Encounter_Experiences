@@ -505,11 +505,11 @@ h4 {
 }
 
 .hero-title {
-  font-size: clamp(2.4rem, 7.5vw, 6.2rem);
-  line-height: 1.0;
-  text-wrap: balance;
+  font-size: clamp(2.2rem, 6.5vw, 5.0rem);
+  line-height: 1.1;
+  text-wrap: normal;
   text-shadow: 0 22px 54px rgba(0, 0, 0, 0.44);
-  max-width: 20ch;
+  max-width: 90%;
   margin-inline: auto;
 }
 
@@ -518,10 +518,10 @@ h4 {
 }
 
 .section-title {
-  font-size: clamp(2rem, 4.8vw, 4.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.15;
   color: var(--ink);
-  text-wrap: balance;
+  text-wrap: normal;
 }
 
 .section-copy {
@@ -919,6 +919,12 @@ th {
   border: 1px solid rgba(192, 139, 62, 0.28);
   background: var(--panel-strong);
   box-shadow: 0 34px 110px rgba(0, 0, 0, 0.38);
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE/Edge */
+}
+
+.modal-card::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
 }
 
 .form-field {
@@ -1032,4 +1038,26 @@ th {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Headings Visual Hierarchy Adjustments ── */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: normal !important;
+}
+
+/* Override Tailwind utilities to slightly reduce heading sizes globally and allow single-line priority */
+.text-6xl {
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem) !important;
+}
+.text-5xl {
+  font-size: clamp(1.8rem, 4.8vw, 3.6rem) !important;
+}
+.text-4xl {
+  font-size: clamp(1.6rem, 4.0vw, 2.8rem) !important;
+}
+.text-3xl {
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem) !important;
+}
+.text-2xl {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem) !important;
 }
